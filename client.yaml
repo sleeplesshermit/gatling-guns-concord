@@ -1,0 +1,12 @@
+# Client profile (Gatling/mihomo/Concord) once tunnel hostname + UUID are set
+proxies:
+  - name: memoh-concord
+    type: vless
+    server: __HOSTNAME__
+    port: 443
+    uuid: __UUID__
+    udp: false
+    tls: true
+    servername: __HOSTNAME__
+    network: ws
+    ws-opts: {path: /pico, headers: {Host: __HOSTNAME__}}
