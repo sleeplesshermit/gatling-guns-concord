@@ -1,0 +1,18 @@
+# Alternative: VLESS over XHTTP stream-up (proven locally; WS is safer through Argo)
+mixed-port: 0
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: ""
+listeners:
+  - name: vless-in
+    type: vless
+    listen: 127.0.0.1
+    port: 8001
+    allow-insecure: true
+    xhttp-config: {path: /pico, mode: stream-up}
+    users:
+      - username: memoh
+        uuid: __UUID__
+rules: ["MATCH,DIRECT"]
