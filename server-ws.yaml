@@ -1,0 +1,19 @@
+# Concord server for Memoh + Argo (HTTP2-only tunnel) — VLESS over WebSocket
+# Replace __UUID__ before use. Plain HTTP on loopback; TLS ends at Cloudflare edge.
+mixed-port: 0
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: ""
+listeners:
+  - name: vless-in
+    type: vless
+    listen: 127.0.0.1
+    port: 8001
+    allow-insecure: true
+    ws-path: /pico
+    users:
+      - username: memoh
+        uuid: __UUID__
+rules: ["MATCH,DIRECT"]
